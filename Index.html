@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROMZY BOOST</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="#" class="home" onclick="showPage('home')">⌂ Home</a>
+  <div class="nav-right">
+    <a href="#">Terms</a>
+    <a href="#">Privacy</a>
+    <a href="mailto:nettlynbae@gmail.com">✉ Contact</a>
+  </div>
+</nav>
+
+<div class="announcement">
+  Welcome to <b>PROMZY BOOST</b> · Your creator workspace
+</div>
+
+<section id="auth">
+  <div class="login-box">
+    <h1>PROMZY <span>BOOST</span></h1>
+    <p>Sign in to access your dashboard</p>
+    <input id="email" type="email" placeholder="Email address">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="login()">Sign In</button>
+    <button class="register" onclick="register()">Create Account</button>
+    <p id="message"></p>
+  </div>
+</section>
+
+<main id="dashboard" hidden>
+
+<div class="welcome">
+  <h2>Welcome to PROMZY BOOST</h2>
+  <p>Choose a service below.</p>
+  <p id="accountName"></p>
+</div>
+
+<div class="services">
+
+  <div class="service">
+    <h2>Followers</h2>
+    <button onclick="serviceInfo('Followers')">➜</button>
+    <span class="unavailable">API access required</span>
+  </div>
+
+  <div class="service">
+    <h2>Hearts</h2>
+    <button onclick="serviceInfo('Hearts')">➜</button>
+    <span class="unavailable">API access required</span>
+  </div>
+
+  <div class="service">
+    <h2>Comments Hearts</h2>
+    <button onclick="serviceInfo('Comments Hearts')">➜</button>
+    <span class="updated">Creator tools</span>
+  </div>
+
+  <div class="service">
+    <h2>Views</h2>
+    <button onclick="serviceInfo('Views')">➜</button>
+    <span class="unavailable">API access required</span>
+  </div>
+
+  <div class="service">
+    <h2>Shares</h2>
+    <button onclick="serviceInfo('Shares')">➜</button>
+    <span class="unavailable">API access required</span>
+  </div>
+
+  <div class="service">
+    <h2>Favorites</h2>
+    <button onclick="serviceInfo('Favorites')">➜</button>
+    <span class="unavailable">API access required</span>
+  </div>
+
+  <div class="service">
+    <h2>Live Stream</h2>
+    <button onclick="serviceInfo('Live Stream')">➜</button>
+    <span class="unavailable">Coming soon</span>
+  </div>
+
+  <div class="service">
+    <h2>Repost</h2>
+    <button onclick="serviceInfo('Repost')">➜</button>
+    <span class="unavailable">Coming soon</span>
+  </div>
+
+  <div class="service">
+    <h2>My Videos</h2>
+    <button onclick="showPage('videos')">➜</button>
+    <span class="updated">Available</span>
+  </div>
+
+</div>
+
+<section id="videos" hidden>
+  <h2>My TikTok Videos</h2>
+  <button onclick="loadVideos()">Refresh</button>
+  <div id="videoList"></div>
+</section>
+
+<button class="logout" onclick="logout()">Sign Out</button>
+</main>
+
+<div id="notice"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
